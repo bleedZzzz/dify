@@ -116,6 +116,8 @@ const RELEASE = JSON.stringify({
     { name: 'difyctl-v0.2.0-darwin-arm64' },
     { name: 'difyctl-v0.2.0-windows-x64.exe' },
     { name: 'difyctl-v0.2.0-checksums.txt' },
+    { name: 'difyctl-v0.2.0-install-cli.sh' },
+    { name: 'difyctl-v0.2.0-install-cli.sh.sha256' },
     { name: 'some-other-asset.zip' },
   ],
 })

@@ -46,6 +46,8 @@ const CHECKSUMS = [
   'deadbeef  difyctl-v0.1.0-edge.ce4af868-linux-x64',
   'cafef00d  difyctl-v0.1.0-edge.ce4af868-darwin-arm64',
   'beadc0de  difyctl-v0.1.0-edge.ce4af868-windows-x64.exe',
+  'feedface  difyctl-v0.1.0-edge.ce4af868-install-cli.sh',
+  'feedface  difyctl-v0.1.0-edge.ce4af868-install-cli.sh.sha256',
 ].join('\n')
 
 function lib(

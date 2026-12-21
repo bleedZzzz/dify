@@ -4,22 +4,53 @@ CLI client for the [Dify] platform. Browser device-flow sign-in, then a server-p
 
 ## Install
 
-difyctl ships as assets on Dify releases. The installer picks the build from the latest release; set `DIFY_VERSION` to match your Dify server:
+difyctl ships as assets on Dify releases. Each release also publishes versioned copies of the installer scripts (`install-cli.sh`, `install.ps1`, `install-r2.sh`, `install-r2.ps1`) with a `.sha256` checksum next to each. Download, verify, and run the installer instead of piping a mutable branch URL into a shell.
+
+The installer picks the build from the latest release; set `DIFY_VERSION` to match your Dify server. Set `DIFYCTL_VERSION` to the `difyctl` version listed in that release's assets, then download, verify, and run the POSIX installer:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install-cli.sh | sh
+DIFY_VERSION='<dify-release-tag>'   # Dify release tag, e.g. 1.22.0
+DIFYCTL_VERSION='<difyctl-version>' # difyctl version published on that release
+BASE="https://github.com/langgenius/dify/releases/download/$DIFY_VERSION"
+INSTALLER="difyctl-v$DIFYCTL_VERSION-install-cli.sh"
+curl -fsSLO "$BASE/$INSTALLER"
+curl -fsSLO "$BASE/$INSTALLER.sha256"
+sha256sum -c "$INSTALLER.sha256"
+DIFY_VERSION="$DIFY_VERSION" sh "$INSTALLER"
 ```
 
-Windows (PowerShell): `irm https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install.ps1 | iex`.
+On macOS use `shasum -a 256 -c "$INSTALLER.sha256"` instead of `sha256sum -c`.
+
+Windows (PowerShell): download and verify `difyctl-v$DIFYCTL_VERSION-install.ps1` the same way, then run the verified script:
+
+```powershell
+$DifyVersion = '<dify-release-tag>'      # Dify release tag, e.g. 1.22.0
+$DifyctlVersion = '<difyctl-version>'    # difyctl version published on that release
+$Base = "https://github.com/langgenius/dify/releases/download/$DifyVersion"
+$Installer = "difyctl-v$DifyctlVersion-install.ps1"
+Invoke-WebRequest "$Base/$Installer" -OutFile $Installer
+Invoke-WebRequest "$Base/$Installer.sha256" -OutFile "$Installer.sha256"
+$Expected = ((Get-Content "$Installer.sha256" -Raw).Trim() -split '\s+')[0]
+if ((Get-FileHash $Installer -Algorithm SHA256).Hash -ne $Expected) { throw 'checksum mismatch' }
+$env:DIFY_VERSION = $DifyVersion
+& ([scriptblock]::Create((Get-Content $Installer -Raw)))
+```
 
 The binary goes to `$HOME/.local/bin` (Windows: `%LOCALAPPDATA%\difyctl\bin`). Every installer accepts `DIFYCTL_INSTALL_DIR` (the bin folder itself) and `DIFYCTL_PREFIX` (the folder above it, so the binary lands in `<prefix>/bin`); `DIFYCTL_INSTALL_DIR` wins when both are set.
 
 ## Install (edge, internal)
 
-Per-commit `edge` builds are published to Cloudflare R2. The installer script lives in this repo; binaries are fetched from R2 via `DIFYCTL_R2_BASE` (shared internally):
+Per-commit `edge` builds are published to Cloudflare R2. The versioned `install-r2.sh` and `install-r2.ps1` scripts are published and verified like the release installers above; binaries are fetched from R2 via `DIFYCTL_R2_BASE` (shared internally). Download, verify, and run `install-r2.sh`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install-r2.sh | DIFYCTL_R2_BASE=<BASE> sh
+DIFY_VERSION='<dify-release-tag>'   # Dify release tag carrying the installer
+DIFYCTL_VERSION='<difyctl-version>' # difyctl version published on that release
+BASE="https://github.com/langgenius/dify/releases/download/$DIFY_VERSION"
+INSTALLER="difyctl-v$DIFYCTL_VERSION-install-r2.sh"
+curl -fsSLO "$BASE/$INSTALLER"
+curl -fsSLO "$BASE/$INSTALLER.sha256"
+sha256sum -c "$INSTALLER.sha256"
+DIFYCTL_R2_BASE='<r2-public-base>' sh "$INSTALLER"
 ```
 
 | Env                     | Default            | Purpose                                                                                                         |
@@ -36,10 +67,10 @@ curl -fsSL https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/in
 By default the channel pointer (latest build) is installed. Set `DIFYCTL_COMMIT` (e.g. `ce4af86`) or `DIFYCTL_VERSION` to install a specific past build — both resolve through the channel's `index.json`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install-r2.sh | DIFYCTL_R2_BASE=<BASE> DIFYCTL_COMMIT=ce4af86 sh
+DIFYCTL_R2_BASE='<r2-public-base>' DIFYCTL_COMMIT=ce4af86 sh "$INSTALLER"
 ```
 
-Windows: `$env:DIFYCTL_R2_BASE='<BASE>'; irm https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install-r2.ps1 | iex` (same env vars, e.g. `$env:DIFYCTL_COMMIT='ce4af86'`).
+Windows: download and verify `difyctl-v$DIFYCTL_VERSION-install-r2.ps1` and its `.sha256` the same way, then run the verified script with `$env:DIFYCTL_R2_BASE='<BASE>'` (same env vars, e.g. `$env:DIFYCTL_COMMIT='ce4af86'`).
 
 Re-run to upgrade. For tagged `rc`/`stable` builds, use the GitHub installer (`install-cli.sh` / `install.ps1`), which resolves releases via the GitHub API. That API caps unauthenticated requests at 60/hour per IP; behind a shared NAT or in CI, set `GITHUB_TOKEN` (or `GH_TOKEN`) to raise it to 5000/hour — the installer sends it as a bearer token.
 

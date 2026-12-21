@@ -139,6 +139,8 @@ describe.skipIf(!PWSH)('install.ps1 Select-Asset', () => {
       assets: [
         { name: 'difyctl-v0.2.0-linux-x64' },
         { name: 'difyctl-v0.2.0-checksums.txt' },
+        { name: 'difyctl-v0.2.0-install.ps1' },
+        { name: 'difyctl-v0.2.0-install.ps1.sha256' },
         { name: 'difyctl-v0.2.0-windows-x64.exe' },
         { name: 'some-other-asset.zip' },
       ],

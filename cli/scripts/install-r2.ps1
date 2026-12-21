@@ -1,5 +1,6 @@
-# install-r2.ps1 — one-line difyctl installer (Windows) from Cloudflare R2.
-# Usage: $env:DIFYCTL_R2_BASE='<BASE>'; irm https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install-r2.ps1 | iex
+# install-r2.ps1: difyctl installer (Windows) from Cloudflare R2.
+# Download and verify the versioned difyctl-v<version>-install-r2.ps1 asset
+# (plus its .sha256 sidecar) from a Dify release, then run it. See README.md.
 # Env: DIFYCTL_R2_BASE (required), DIFYCTL_CHANNEL (default edge),
 #      DIFYCTL_INSTALL_DIR (default %LOCALAPPDATA%\difyctl\bin; binary written here as difyctl.exe),
 #      DIFYCTL_PREFIX (the folder above the bin folder; <prefix>\bin is used when DIFYCTL_INSTALL_DIR is unset),

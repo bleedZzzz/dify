@@ -1,8 +1,6 @@
-# install.ps1 — one-line difyctl installer for Windows. difyctl ships as assets
-# on Dify GitHub Releases; this installs the build matching your Dify version.
-#
-# usage:
-#   irm https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install.ps1 | iex
+# install.ps1: difyctl installer for Windows from GitHub releases. Download
+# and verify the versioned difyctl-v<version>-install.ps1 asset (plus its
+# .sha256 sidecar) from a Dify release, then run it. See README.md.
 #
 # env:
 #   DIFY_VERSION     Dify release tag to install difyctl from (e.g. 1.14.2). Primary key.
@@ -60,7 +58,7 @@ function Write-RateLimitHint($ResetEpoch) {
         if ($mins -gt 0) { [Console]::Error.WriteLine("The limit resets in ~$mins min.") }
     }
     [Console]::Error.WriteLine('To proceed now, authenticate to raise the limit to 5000/hour:')
-    [Console]::Error.WriteLine('  $env:GITHUB_TOKEN = "<token>"; irm <install-url> | iex')
+    [Console]::Error.WriteLine('  $env:GITHUB_TOKEN = "<token>"; & "<path-to-install.ps1>"')
     [Console]::Error.WriteLine('Tip: pinning DIFY_VERSION makes a single API call (DIFYCTL_VERSION scans many).')
 }
 

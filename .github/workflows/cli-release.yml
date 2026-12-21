@@ -119,6 +119,8 @@ jobs:
             pnpm build:bin
 
       - name: Generate sha256 checksum file
+        env:
+          DIFYCTL_STAGE_INSTALLERS: '1'
         run: scripts/release-write-checksums.sh
 
       - name: Smoke the runner-arch binary

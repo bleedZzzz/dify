@@ -1,9 +1,7 @@
 #!/bin/sh
-# install-cli.sh — one-line difyctl installer. difyctl ships as assets on Dify
-# GitHub Releases; this installs the build matching your Dify version.
-#
-# usage:
-#   curl -fsSL https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install-cli.sh | sh
+# install-cli.sh: difyctl installer for GitHub releases. Download and verify
+# the versioned difyctl-v<version>-install-cli.sh asset (plus its .sha256
+# sidecar) from a Dify release, then run it with sh. See README.md.
 #
 # env:
 #   DIFY_VERSION     Dify release tag to install difyctl from (e.g. 1.14.2). Primary key.
@@ -140,7 +138,7 @@ rate_limit_hint() {
             fi ;;
     esac
     err "To proceed now, authenticate to raise the limit to 5000/hour:"
-    err "  curl -fsSL <install-url> | GITHUB_TOKEN=<token> sh"
+    err "  GITHUB_TOKEN=<token> sh <verified-install-cli.sh>"
     err "Tip: pinning DIFY_VERSION makes a single API call (DIFYCTL_VERSION scans many)."
 }
 
