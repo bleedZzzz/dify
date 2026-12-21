@@ -34,7 +34,7 @@ const NotionPageRow = ({
   showPreview,
   style,
 }: NotionPageRowProps) => {
-  const { t } = useTranslation(['common'])
+  const { t } = useTranslation(['common', 'permission'])
   const pageId = row.page.page_id
   const breadcrumbs = row.ancestors.length
     ? [...row.ancestors, row.page.page_name]
@@ -69,7 +69,10 @@ const NotionPageRow = ({
         <button
           type="button"
           aria-expanded={row.expand}
-          aria-label={row.page.page_name}
+          aria-label={t(
+            ($) => $[row.expand ? 'accessRule.collapseSection' : 'accessRule.expandSection'],
+            { ns: 'permission', title: row.page.page_name },
+          )}
           className="me-1 flex size-5 shrink-0 items-center justify-center rounded-md border-0 bg-transparent p-0 hover:bg-components-button-ghost-bg-hover focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-state-accent-solid focus-visible:outline-solid"
           style={{ marginLeft: row.depth * 8 }}
           onClick={() => onToggle(pageId)}
@@ -98,7 +101,8 @@ const NotionPageRow = ({
       {showPreview && (
         <button
           type="button"
-          className="ms-1 hidden h-6 shrink-0 items-center rounded-md border-[0.5px] border-components-button-secondary-border bg-components-button-secondary-bg px-2 text-xs leading-4 font-medium text-components-button-secondary-text shadow-xs shadow-shadow-shadow-3 backdrop-blur-[10px] group-hover:flex hover:border-components-button-secondary-border-hover hover:bg-components-button-secondary-bg-hover focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-state-accent-solid focus-visible:outline-solid"
+          aria-label={`${t(($) => $['dataSource.notion.selector.preview'], { ns: 'common' })} ${row.page.page_name}`}
+          className="ms-1 hidden h-6 shrink-0 items-center rounded-md border-[0.5px] border-components-button-secondary-border bg-components-button-secondary-bg px-2 text-xs leading-4 font-medium text-components-button-secondary-text shadow-xs shadow-shadow-shadow-3 backdrop-blur-[10px] group-focus-within:flex group-hover:flex hover:border-components-button-secondary-border-hover hover:bg-components-button-secondary-bg-hover focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-state-accent-solid focus-visible:outline-solid"
           onClick={() => onPreview(pageId)}
           data-testid={`notion-page-preview-${pageId}`}
         >
